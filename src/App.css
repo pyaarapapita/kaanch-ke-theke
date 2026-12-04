@@ -3508,18 +3508,30 @@ html[data-kkt-entered] .kkt-shell-mood {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 0.5rem 1rem;
   flex-wrap: wrap;
 }
 
+.footer-nav-sep {
+  color: rgba(212, 163, 95, 0.35);
+  font-size: 0.85rem;
+  line-height: 1;
+  user-select: none;
+}
+
 .footer-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-family: inherit;
+  line-height: 1.4;
   color: var(--text-cream);
   text-decoration: none;
   font-size: 0.9rem;
   transition: color 0.2s var(--ease-out);
   background: none;
   border: none;
-  padding: 0;
+  padding: 0 0.25rem;
   cursor: pointer;
 }
 

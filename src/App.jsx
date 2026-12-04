@@ -867,18 +867,21 @@ function App() {
 
           <nav className="footer-nav-links" aria-label="फुटर नेविगेशन">
             <Link to="/" className="footer-nav-link" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-              मुख्य पृष्ठ (Home)
+              मुख्य पृष्ठ
             </Link>
+            <span className="footer-nav-sep" aria-hidden="true">|</span>
             <Link to="/playlists" className="footer-nav-link">
-              सभी प्लेलिस्ट्स (Playlists)
+              सभी प्लेलिस्ट्स
             </Link>
+            <span className="footer-nav-sep" aria-hidden="true">|</span>
             <button
               type="button"
               className="footer-nav-link footer-nav-btn"
               onClick={() => setShowAbout(true)}
             >
-              बारे में (About)
+              बारे में
             </button>
+            <span className="footer-nav-sep" aria-hidden="true">|</span>
             <a
               href={SITE_CONFIG.BUY_ME_A_COFFEE_URL}
               target="_blank"
@@ -887,6 +890,7 @@ function App() {
             >
               सहयोग करें
             </a>
+            <span className="footer-nav-sep" aria-hidden="true">|</span>
             <a
               href={SITE_CONFIG.INSTAGRAM_URL}
               target="_blank"
