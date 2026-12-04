@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { motion, useReducedMotion } from 'framer-motion'
 import { PLAYLISTS } from '../data/playlists'
 
 export function PlaylistsPage({ currentPlaylist, onSelectPlaylist, playlists = PLAYLISTS }) {
+  const prefersReducedMotion = useReducedMotion()
   useEffect(() => {
     const pageTitle = 'हिंदी म्यूज़िक प्लेलिस्ट्स | Kaanch Ke Theke — Curated Playlists'
     const pageDesc = 'काँच के ठेके की सभी चुनिंदा बॉलीवुड प्लेलिस्ट्स—90s के सदाबहार गाने, ग़ज़लें, दर्द-ए-दिल और रेट्रो हिंदी क्लासिक्स।'
@@ -137,14 +139,17 @@ export function PlaylistsPage({ currentPlaylist, onSelectPlaylist, playlists = P
             </p>
 
             <div className="playlists-editorial-grid">
-              {playlists.map((pl) => {
+              {playlists.map((pl, idx) => {
                 const isCurrent = currentPlaylist?.id === pl.id
                 const isUpcoming = Boolean(pl.isUpcoming)
 
                 return (
-                  <div
+                  <motion.div
                     key={pl.id}
                     className={`playlist-card-item ${isCurrent ? 'active-card' : ''} ${isUpcoming ? 'upcoming-card' : ''}`}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : Math.min(idx * 0.05, 0.3), ease: [0.22, 1, 0.36, 1] }}
                   >
                     <div className="playlist-card-header">
                       <h2 className="playlist-card-title">
@@ -186,7 +191,7 @@ export function PlaylistsPage({ currentPlaylist, onSelectPlaylist, playlists = P
                         )}
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 )
               })}
             </div>

@@ -29,50 +29,50 @@ const DESKTOP = {
   hero: { ...hero, dx: 1.48, dy: 0.15, dz: -0.2, rx: 0.52, rz: -0.16 },
   // First scroll: the camera leans in towards the record and it starts to turn.
   approach: {
-    cx: 0.65, cy: 1.3, cz: 3.25, tx: 1.05, ty: 0.02, tz: -0.1,
-    dx: 1.55, dy: 0.05, dz: -0.2, rx: 0.6, rz: -0.12,
-    spin: TURN * 0.45, opacity: 0.8, halo: 0.55, dust: 0.8, parallax: 0.6, float: 0.25, key: 1
+    cx: 0.72, cy: 1.24, cz: 3.1, tx: 1.08, ty: 0.02, tz: -0.1,
+    dx: 1.56, dy: 0.04, dz: -0.2, rx: 0.62, rz: -0.12,
+    spin: TURN * 0.55, opacity: 0.85, halo: 0.65, dust: 0.85, parallax: 0.65, float: 0.25, key: 1
   },
   // Counter: past the record's edge, low and close, so it reads as a large dark form at the side.
   counter: {
-    cx: 2.15, cy: 0.42, cz: 2.75, tx: 0.45, ty: 0.02, tz: -0.25,
-    dx: 1.65, dy: -0.05, dz: -0.45, rx: 0.34, rz: -0.08,
-    spin: TURN * 0.85, opacity: 0.5, halo: 0.8, dust: 1, parallax: 0.35, float: 0, key: 0.95
+    cx: 2.35, cy: 0.36, cz: 2.55, tx: 0.45, ty: 0.02, tz: -0.25,
+    dx: 1.68, dy: -0.06, dz: -0.45, rx: 0.28, rz: -0.08,
+    spin: TURN * 1.0, opacity: 0.54, halo: 0.9, dust: 1, parallax: 0.4, float: 0, key: 0.98
   },
   // Chronicles and shayari: a slow drift with the record pushed out to the right gutter.
   chronicles: {
-    cx: 1.25, cy: 1.05, cz: 4.2, tx: -0.2, ty: -0.05, tz: -0.2,
-    dx: 2.25, dy: 0.3, dz: -0.75, rx: 0.5, rz: -0.14,
-    spin: TURN * 1.3, opacity: 0.42, halo: 0.6, dust: 0.9, parallax: 0.25, float: 0, key: 0.85
+    cx: 1.32, cy: 1.0, cz: 4.1, tx: -0.22, ty: -0.05, tz: -0.2,
+    dx: 2.28, dy: 0.32, dz: -0.75, rx: 0.56, rz: -0.18,
+    spin: TURN * 1.55, opacity: 0.44, halo: 0.65, dust: 0.95, parallax: 0.3, float: 0, key: 0.88
   },
   shayari: {
     cx: 0.55, cy: 1.35, cz: 4.5, tx: -0.45, ty: -0.1, tz: -0.2,
     dx: 2.45, dy: -0.25, dz: -0.85, rx: 0.56, rz: -0.1,
-    spin: TURN * 1.75, opacity: 0.34, halo: 0.45, dust: 0.75, parallax: 0.2, float: 0, key: 0.8
+    spin: TURN * 1.85, opacity: 0.34, halo: 0.45, dust: 0.75, parallax: 0.2, float: 0, key: 0.8
   },
   // Cassette game: the tapes are the subject, so the record waits low in the gutter.
   rewind: {
-    cx: 0.1, cy: 1.42, cz: 4.65, tx: -0.48, ty: -0.12, tz: -0.2,
-    dx: 2.48, dy: -0.5, dz: -0.82, rx: 0.59, rz: -0.08,
-    spin: TURN * 1.9, opacity: 0.28, halo: 0.38, dust: 0.9, parallax: 0.18, float: 0, key: 0.78
+    cx: 0.05, cy: 1.4, cz: 4.6, tx: -0.48, ty: -0.12, tz: -0.2,
+    dx: 2.5, dy: -0.52, dz: -0.82, rx: 0.62, rz: -0.08,
+    spin: TURN * 2.15, opacity: 0.32, halo: 0.45, dust: 1.0, parallax: 0.22, float: 0, key: 0.82
   },
   // Playlists: settled and dim, so the cards carry the screen.
   playlist: {
-    cx: -0.3, cy: 1.5, cz: 4.8, tx: -0.5, ty: -0.15, tz: -0.2,
-    dx: 2.5, dy: -0.75, dz: -0.8, rx: 0.62, rz: -0.06,
-    spin: TURN * 2.05, opacity: 0.24, halo: 0.3, dust: 0.5, parallax: 0.15, float: 0, key: 0.75
+    cx: -0.35, cy: 1.52, cz: 4.85, tx: -0.5, ty: -0.15, tz: -0.2,
+    dx: 2.52, dy: -0.78, dz: -0.8, rx: 0.64, rz: -0.05,
+    spin: TURN * 2.35, opacity: 0.26, halo: 0.38, dust: 0.55, parallax: 0.18, float: 0, key: 0.78
   },
   // Story and community: lifting back into view as the camera starts to retreat.
   story: {
-    cx: 0.1, cy: 1.75, cz: 5.1, tx: 0.1, ty: 0, tz: -0.1,
-    dx: 2.1, dy: -0.2, dz: -0.55, rx: 0.56, rz: -0.12,
-    spin: TURN * 2.35, opacity: 0.42, halo: 0.45, dust: 0.65, parallax: 0.3, float: 0, key: 0.9
+    cx: 0.12, cy: 1.78, cz: 5.05, tx: 0.1, ty: 0, tz: -0.1,
+    dx: 2.08, dy: -0.18, dz: -0.55, rx: 0.54, rz: -0.14,
+    spin: TURN * 2.75, opacity: 0.48, halo: 0.55, dust: 0.72, parallax: 0.35, float: 0, key: 0.94
   },
   // Final: pulled back and at rest above the footer, deliberately not at the hero angle.
   final: {
     cx: 0.2, cy: 2.2, cz: 5.6, tx: 0.2, ty: 0.25, tz: 0,
     dx: 1.75, dy: 0.65, dz: -0.3, rx: 0.68, rz: -0.2,
-    spin: TURN * 2.6, opacity: 0.72, halo: 0.75, dust: 0.8, parallax: 0.4, float: 0.3, key: 1
+    spin: TURN * 3.1, opacity: 0.75, halo: 0.82, dust: 0.85, parallax: 0.45, float: 0.3, key: 1
   }
 }
 

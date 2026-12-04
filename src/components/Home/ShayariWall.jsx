@@ -32,7 +32,8 @@ export const ShayariWall = memo(function ShayariWall() {
     else if (info.offset.x >= SWIPE_DISTANCE) step(-1)
   }
 
-  const travel = prefersReducedMotion ? 0 : 36
+  const travel = prefersReducedMotion ? 0 : 42
+  const tilt = prefersReducedMotion ? 0 : 4
 
   return (
     <div
@@ -67,10 +68,10 @@ export const ShayariWall = memo(function ShayariWall() {
             key={sher.id}
             className="shayari-figure"
             custom={direction}
-            initial={{ opacity: 0, x: travel * direction }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -travel * direction }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, x: travel * direction, rotateY: tilt * direction, scale: prefersReducedMotion ? 1 : 0.98 }}
+            animate={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
+            exit={{ opacity: 0, x: -travel * direction, rotateY: -tilt * direction, scale: prefersReducedMotion ? 1 : 0.98 }}
+            transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
             drag={prefersReducedMotion ? false : 'x'}
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={0.18}

@@ -13,10 +13,10 @@ const FRAMES_BEFORE_READY = 2
 // Parallax and float wait until the poster, which has neither, has finished fading out.
 const INTRO_DELAY_SECONDS = 0.9
 // A page pulse: extra spin at full strength, and how quickly it dies away.
-const PULSE_SPIN_RAD_PER_SECOND = 7
+const PULSE_SPIN_RAD_PER_SECOND = 9.5
 const PULSE_DECAY = 1.9
 // How far a pulse lifts the dimmed record back towards full brightness.
-const PULSE_BRIGHTEN = 0.4
+const PULSE_BRIGHTEN = 0.5
 
 export function VinylRig({ rigRef, signalRef, pointerRef, scale, isPlaying, onFirstFrame }) {
   const { nodes, materials } = useGLTF(MODEL_PATH)
@@ -69,7 +69,7 @@ export function VinylRig({ rigRef, signalRef, pointerRef, scale, isPlaying, onFi
     }
 
     const pointer = pointerRef.current
-    const parallax = 0.08 * state.intro * rig.parallax
+    const parallax = 0.12 * state.intro * rig.parallax
     const offsetX = pointer.x * parallax
     const offsetY = pointer.y * parallax
     const driftY = Math.sin(state.time * 0.55) * 0.028 * floatAmount

@@ -104,6 +104,35 @@
   color: var(--text-cream);
   text-wrap: balance;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+  background: linear-gradient(
+    110deg,
+    var(--text-cream) 0%,
+    var(--text-cream) 38%,
+    #FFF3D6 50%,
+    var(--accent-gold-hover) 56%,
+    var(--text-cream) 68%,
+    var(--text-cream) 100%
+  );
+  background-size: 240% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-position 1.35s var(--ease-out);
+}
+
+.chapter.is-revealed .chapter-title {
+  -webkit-text-fill-color: transparent;
+  background-position: 0% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-title,
+  .chapter.is-revealed .chapter-title {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+  }
 }
 
 .chapter-lede {
@@ -658,7 +687,19 @@
   border-radius: var(--radius-lg);
   box-shadow: var(--glass-shadow-deep), var(--glass-specular-bevel-subtle);
   overflow: hidden;
-  transition: border-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+  transition: transform 0.28s var(--ease-out), border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+.mood-tape:hover {
+  transform: translateY(-4px);
+  border-color: var(--glass-border-brass-hover);
+  box-shadow: var(--glass-shadow-hover), var(--glass-specular-bevel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-tape:hover {
+    transform: none;
+  }
 }
 
 /* The red band across the top of a cassette label. */

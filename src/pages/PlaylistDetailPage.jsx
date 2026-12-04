@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
+import { motion, useReducedMotion } from 'framer-motion'
 import { getPlaylistById } from '../data/playlists'
 
 export function PlaylistDetailPage({ currentPlaylist, onSelectPlaylist, onPlaySong, playlists }) {
   const { id } = useParams()
   const navigate = useNavigate()
+  const prefersReducedMotion = useReducedMotion()
   const playlist = getPlaylistById(id, playlists)
   const [copyFeedback, setCopyFeedback] = useState(null)
 
@@ -248,7 +250,13 @@ export function PlaylistDetailPage({ currentPlaylist, onSelectPlaylist, onPlaySo
                     </thead>
                     <tbody>
                       {playlist.songs.map((song, index) => (
-                        <tr key={song.id || index} className="song-table-row">
+                        <motion.tr
+                          key={song.id || index}
+                          className="song-table-row"
+                          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.3, delay: prefersReducedMotion ? 0 : Math.min(index * 0.025, 0.35), ease: [0.22, 1, 0.36, 1] }}
+                        >
                           <td className="col-num">{index + 1}</td>
                           <td className="col-title">
                             <span className="song-title-text">{song.title}</span>
@@ -272,7 +280,7 @@ export function PlaylistDetailPage({ currentPlaylist, onSelectPlaylist, onPlaySo
                               <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
                             </button>
                           </td>
-                        </tr>
+                        </motion.tr>
                       ))}
                     </tbody>
                   </table>
