@@ -199,16 +199,16 @@
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9);
 }
 
-.rewind-counter-digit {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 2rem;
+.rewind-odometer {
   font-family: var(--font-english);
-  font-size: 1.15rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-cream);
+}
+
+/* Each rolling digit sits on its own flip-card tile. Counter sizes the digit's width;
+   the padding and height here make the tile around it. */
+.rewind-odometer .counter__digit {
+  height: 2rem;
+  padding: 0 0.3rem;
+  line-height: 2rem;
   background: linear-gradient(180deg, #2A1E14 0%, #17120D 48%, #0E0A07 52%, #1E160F 100%);
   border-radius: 2px;
 }

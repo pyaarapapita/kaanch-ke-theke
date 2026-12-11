@@ -1,6 +1,7 @@
 import { memo, useCallback, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { SHAYARI_COLLECTION, toDevanagari } from './homeContent'
+import FoldText from '../bits/FoldText/FoldText'
 
 const SWIPE_DISTANCE = 60
 
@@ -8,12 +9,15 @@ const SWIPE_DISTANCE = 60
 export const ShayariWall = memo(function ShayariWall() {
   const [index, setIndex] = useState(0)
   const [direction, setDirection] = useState(1)
+  // The first sher unfolds when it scrolls into view; later ones as soon as they turn up.
+  const [hasTurned, setHasTurned] = useState(false)
   const prefersReducedMotion = useReducedMotion()
   const total = SHAYARI_COLLECTION.length
   const sher = SHAYARI_COLLECTION[index]
 
   const step = useCallback((delta) => {
     setDirection(delta)
+    setHasTurned(true)
     setIndex((current) => (current + delta + total) % total)
   }, [total])
 
@@ -77,10 +81,23 @@ export const ShayariWall = memo(function ShayariWall() {
             dragElastic={0.18}
             onDragEnd={handleDragEnd}
           >
+            {/* Each line unfolds from a crease, like a folded chit opened at the table. */}
             <blockquote className="shayari-text">
-              {sher.sher.split('\n').map((line) => (
-                <span key={line} className="shayari-line">{line}</span>
-              ))}
+              <FoldText
+                className="shayari-fold"
+                text={sher.sher}
+                splitBy="line"
+                hinge="top"
+                foldStyle="paper"
+                trigger={hasTurned ? 'mount' : 'scroll'}
+                duration={0.8}
+                stagger={0.16}
+                foldAngle={88}
+                creaseShading={0.45}
+                fontSize="inherit"
+                fontWeight="inherit"
+                color="inherit"
+              />
             </blockquote>
             <figcaption className="shayari-credit">
               <span className="shayari-poet">— {sher.poet}</span>

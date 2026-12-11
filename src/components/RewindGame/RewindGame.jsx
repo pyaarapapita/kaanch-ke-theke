@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { playReelTick, playTapeClunk } from '../../utils/thekaAudio'
 import { pulseScene } from '../../utils/scenePulse'
 import { toDevanagari } from '../Home/homeContent'
+import Counter from '../bits/Counter/Counter'
 import './RewindGame.css'
 
 const TAU = Math.PI * 2
@@ -287,10 +288,24 @@ export const RewindGame = memo(function RewindGame({ songs, playlistId, onPlaySo
       <div className="rewind-panel">
         <div className="rewind-counter" aria-hidden="true">
           <span className="rewind-counter-label">साल</span>
+          {/* An odometer: each digit rolls through the numbers in between as the year
+              winds back, the way a tape counter turns. */}
           <span className="rewind-counter-digits">
-            {String(year).split('').map((digit, position) => (
-              <span key={position} className="rewind-counter-digit">{digit}</span>
-            ))}
+            <Counter
+              className="rewind-odometer"
+              value={year}
+              locale="en-US"
+              format={{ useGrouping: false }}
+              fontSize="1.15rem"
+              fontWeight={600}
+              textColor="var(--text-cream)"
+              gap={3}
+              duration={0.45}
+              bounce={0.12}
+              stagger={0.03}
+              fade={0.28}
+              intro={false}
+            />
           </span>
           <span className="rewind-counter-bar">
             <span className="rewind-counter-fill" style={{ transform: `scaleX(${progress})` }} />
