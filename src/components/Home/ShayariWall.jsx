@@ -1,7 +1,14 @@
-import { memo, useCallback, useState } from 'react'
+import { lazy, memo, Suspense, useCallback, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { SHAYARI_COLLECTION, toDevanagari } from './homeContent'
-import FoldText from '../bits/FoldText/FoldText'
+// FoldText brings gsap with it, so it loads after first paint; until then the lines show plainly.
+const FoldText = lazy(() => import('../bits/FoldText/FoldText'))
+
+function PlainLines({ text }) {
+  return text.split('\n').map((line) => (
+    <span key={line} className="shayari-line">{line}</span>
+  ))
+}
 
 const SWIPE_DISTANCE = 60
 
@@ -83,6 +90,7 @@ export const ShayariWall = memo(function ShayariWall() {
           >
             {/* Each line unfolds from a crease, like a folded chit opened at the table. */}
             <blockquote className="shayari-text">
+              <Suspense fallback={<PlainLines text={sher.sher} />}>
               <FoldText
                 className="shayari-fold"
                 text={sher.sher}
@@ -98,6 +106,7 @@ export const ShayariWall = memo(function ShayariWall() {
                 fontWeight="inherit"
                 color="inherit"
               />
+              </Suspense>
             </blockquote>
             <figcaption className="shayari-credit">
               <span className="shayari-poet">— {sher.poet}</span>
